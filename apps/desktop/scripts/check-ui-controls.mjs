@@ -30,7 +30,7 @@ export function checkControlDecisions(report, ledger) {
   return errors;
 }
 export function checkUiControls() {
-  const root = path.resolve(directory, "../../../../..");
+  const root = path.resolve(directory, "../../..");
   const report = collectControlCandidates(root);
   const ledger = JSON.parse(fs.readFileSync(path.join(directory, "ui-control-decisions.json"), "utf8"));
   const errors = checkControlDecisions(report, ledger);

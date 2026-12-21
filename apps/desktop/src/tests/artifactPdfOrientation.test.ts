@@ -7,7 +7,7 @@ import { expect, test } from "vitest";
 import { createCompatibilityImagePdf } from "../app/features/artifacts/artifactDocumentExport";
 
 test("production compatibility JPEG PDF keeps a real asymmetric image upright", async () => {
-  const jpeg = new Uint8Array(await readFile(resolve("../../../../fixtures/document-export/orientation.jpg")));
+  const jpeg = new Uint8Array(await readFile(resolve("../../fixtures/document-export/orientation.jpg")));
   const bytes = createCompatibilityImagePdf([jpeg]);
   const document = await getDocument({ data: bytes.slice(), useSystemFonts: false }).promise;
   expect(document.numPages).toBe(1);

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { hybridRank, type View } from "../../../../packages/recommendation-core/index.mjs";
 import { ndcg, offTopicRate } from "../../../../packages/recommendation-core/evaluation.mjs";
 import type { RecommendationItem } from "../app/features/recommendations/recommendation.types";
-const fixture = JSON.parse(readFileSync("../../../../fixtures/personalized-recommendations/queries.json","utf8")) as { queries: { id: string; views: View[]; candidates: RecommendationItem[]; relevance: Record<string,number> }[] };
+const fixture = JSON.parse(readFileSync("../../fixtures/personalized-recommendations/queries.json","utf8")) as { queries: { id: string; views: View[]; candidates: RecommendationItem[]; relevance: Record<string,number> }[] };
 test("30 engineering scenarios reject off-topic homonyms and keep evidence grounded", () => {
   expect(fixture.queries.length).toBeGreaterThanOrEqual(30);
   for (const query of fixture.queries) {

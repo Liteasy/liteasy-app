@@ -27,5 +27,5 @@ test("keeps reader controls compact, colored annotations visible and activity in
   const toolbar = await page.getByRole("toolbar", { name: "PDF 导航工具栏" }).boundingBox();
   expect(toolbar!.x).toBeGreaterThan(sidebar!.x);
   expect(Math.abs(toolbar!.y - sidebar!.y)).toBeLessThan(10);
-  await page.screenshot({ path: "../../../../tmp/reader-ui-fixed.png", fullPage: true });
+  await page.screenshot({ path: "../../tmp/reader-ui-fixed.png", fullPage: true });
 });

@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const desktop = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const root = resolve(desktop, "../../../..");
+const root = resolve(desktop, "../..");
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const casesPath = resolve(root, "fixtures/research-ceiling/acceptance-cases.json");
 

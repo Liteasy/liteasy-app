@@ -5,7 +5,7 @@ import { normalizePdfAnnotations, recoverPdfAnnotationPrivateState } from "../..
 import { isQuickAskGenerationReceipt } from "../../../../packages/reading-core/src/quickAskValidation";
 import { quickAskEvidence } from "../app/features/pdf/QuickAskProvenance";
 import { evidenceReportSchema } from "../app/features/evidence/evidenceReport";
-const receipt = JSON.parse(readFileSync("../../../../fixtures/quick-ask/receipt-v1.json", "utf8"));
+const receipt = JSON.parse(readFileSync("../../fixtures/quick-ask/receipt-v1.json", "utf8"));
 const annotation = { id: "a", kind: "note", page: 1, excerpt: "Synthetic source only.", text: "速问", rects: [],
   createdAt: "2026-10-13T00:00:00.000Z", updatedAt: "2026-10-13T00:00:00.000Z", paperIdentity: resolvePaperIdentity({ id: "synthetic-paper", title: "Synthetic paper" }),
   revision: 1, publication: { desiredVisibility: "private", state: "not_published" },

@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
-const repositoryRoot = resolve(scriptDir, "../../../../..");
+const repositoryRoot = resolve(scriptDir, "../../..");
 
 function argument(name, fallback) {
   const index = process.argv.indexOf(name);

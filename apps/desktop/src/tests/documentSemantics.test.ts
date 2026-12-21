@@ -10,7 +10,7 @@ import { renderDocumentMarkdown } from "../app/features/document-export/document
 import { createArtifactSourceMarkdown } from "../app/features/artifacts/artifactDocumentExport";
 import { createThinReadingFixture } from "./fixtures/thinReadingFixtures";
 import { createThinReadingDocument } from "../app/features/thin-reading/thinReadingProjection";
-const fixture = readFileSync(resolve("../../../../fixtures/document-export/ui-root-cause-rich.md"), "utf8");
+const fixture = readFileSync(resolve("../../fixtures/document-export/ui-root-cause-rich.md"), "utf8");
 
 test("artifact export preserves source code spacing and literal citation-like tokens", () => {
   const source = '# Code\n\n```ts\nconst example = "A , B ; [evidence:demo]";\n```';

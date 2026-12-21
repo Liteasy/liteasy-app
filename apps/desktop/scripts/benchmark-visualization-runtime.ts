@@ -59,7 +59,7 @@ const expectedModalities = [
 ] as const satisfies readonly VisualizationModality[];
 
 const desktopRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const repositoryRoot = resolve(desktopRoot, "../../../..");
+const repositoryRoot = resolve(desktopRoot, "../..");
 
 const renderers: Record<string, (fixture: LoadedFixture) => RenderOutput> = {
   biology_structure: ({ proposal }) => renderBiologyStructure(proposal.spec.payload as never),

@@ -11,7 +11,7 @@ function probe(command, args) {
 }
 export function collectClientDiagnostics({ os = platform(), cpu = arch(), kernel = release(), run = probe } = {}) {
   const expectedNode = readFileSync(join(desktopDir, ".nvmrc"), "utf8").trim();
-  const windowsWorkflow = readFileSync(resolve(desktopDir, "../../../../.github/workflows/desktop-windows.yml"), "utf8");
+  const windowsWorkflow = readFileSync(resolve(desktopDir, "../../.github/workflows/desktop-windows.yml"), "utf8");
   const expectedRust = windowsWorkflow.match(/RUST_TOOLCHAIN:\s*["']?([\d.]+)/)?.[1];
   const checks = [];
   const add = (id, status, observed, reason) => checks.push({ id, status, observed, reason });

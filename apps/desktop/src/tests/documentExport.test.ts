@@ -13,7 +13,7 @@ import { safeDocumentStem, defaultExportOptions } from "../app/features/document
 import { createThinReadingFixture } from "./fixtures/thinReadingFixtures";
 import { createThinReadingDocument } from "../app/features/thin-reading/thinReadingProjection";
 const plain = (nodes: any[]): string => nodes.map(node => node.value ?? plain(node.children ?? [])).join(" ");
-const fixture = readFileSync(resolve("../../../../fixtures/document-export/mixed-research.md"), "utf8");
+const fixture = readFileSync(resolve("../../fixtures/document-export/mixed-research.md"), "utf8");
 
 describe("unified document export", () => {
   test("retains paragraphs, lists, merged tables, code tail and math across the shared tree and editable DOCX", async () => {
@@ -31,7 +31,7 @@ describe("unified document export", () => {
     expect(relationships).not.toContain("file:"); expect(relationships).not.toContain("vbaProject");
   });
   test("packages real relative image files and a hash manifest for offline migration", async () => {
-    const jpeg = readFileSync(resolve("../../../../fixtures/document-export/orientation.jpg"));
+    const jpeg = readFileSync(resolve("../../fixtures/document-export/orientation.jpg"));
     const document = await compileDocument({ title: "图文", markdown: `# 图文\n\n![方向图](data:image/jpeg;base64,${jpeg.toString("base64")})\n\n末段` });
     const result = await renderMarkdownPackage(document);
     expect(result.extension).toBe("zip"); expect(result.mimeType).toBe("application/zip");

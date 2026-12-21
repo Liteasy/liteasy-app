@@ -35,7 +35,7 @@ function assertTracked(resourcePath, repositoryDirectory, violations) {
 export function verifyTauriResources({
   configPath = defaultConfigPath,
   requireGitTracked = false,
-  repositoryDirectory = path.resolve(desktopDirectory, "../../../.."),
+  repositoryDirectory = path.resolve(desktopDirectory, "../.."),
   tauriDirectory = path.dirname(configPath)
 } = {}) {
   const config = JSON.parse(fs.readFileSync(configPath, "utf8"));

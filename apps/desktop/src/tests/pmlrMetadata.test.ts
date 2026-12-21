@@ -8,7 +8,7 @@ import { deletePaperServiceKey, paperServiceRequest, savePaperServiceKey } from 
 import { buildPdfRecognitionRequest, selectPdfRecognitionCandidate } from "../app/features/metadata/pdfRecognition";
 import { createLiteratureResolutionRepository, resolutionStateFromResult } from "../app/features/paper-identity/literatureResolutionRepository";
 
-const bibliography = readFileSync(resolve(process.cwd(), "../../../../fixtures/literature/larimar-pmlr.bib"), "utf8");
+const bibliography = readFileSync(resolve(process.cwd(), "../../fixtures/literature/larimar-pmlr.bib"), "utf8");
 const title = "Larimar: Large Language Models with Episodic Memory Control";
 const config = { provider: "crossref" as const, endpoint: "https://api.crossref.org" };
 function articlePage() {

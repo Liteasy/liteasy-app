@@ -25,7 +25,7 @@ test("identifies the actual das24a PDF using its PMLR imprint and official title
   const request = buildPdfRecognitionRequest(evidence)!;
   expect(request.hints).toMatchObject({ title: "Larimar: Large Language Models with Episodic Memory Control",
     pmlr: { source: "pmlr", volume: 235, year: 2024 } });
-  const bibliography = readFileSync(resolve(process.cwd(), "../../../../fixtures/literature/larimar-pmlr.bib"), "utf8");
+  const bibliography = readFileSync(resolve(process.cwd(), "../../fixtures/literature/larimar-pmlr.bib"), "utf8");
   const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(bibliography));
   try {
     const client = createMetadataProviderClient({ provider: "crossref", endpoint: "https://api.crossref.org" });

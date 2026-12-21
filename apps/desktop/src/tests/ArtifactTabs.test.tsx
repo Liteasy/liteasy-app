@@ -219,7 +219,7 @@ describe("ArtifactTabs", () => {
 
   test("renders the persisted ACORN thin-reading preview without taking down the workspace", async () => {
     const result = JSON.parse(readFileSync(
-      resolve(process.cwd(), "../../../../fixtures/agent-results/preview-acorn-thin-reading-20260730.json"),
+      resolve(process.cwd(), "../../fixtures/agent-results/preview-acorn-thin-reading-20260730.json"),
       "utf8"
     ));
     const tab: ArtifactTab = {
