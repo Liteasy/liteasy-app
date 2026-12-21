@@ -1,0 +1,37 @@
+# Dependencies and generated build output
+node_modules/
+dist/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+test-results/
+playwright-report/
+apps/desktop/src-tauri/target/
+apps/mobile/src-tauri/target/
+apps/mobile/src-tauri/gen/android/.gradle/
+apps/mobile/src-tauri/gen/android/build/
+apps/mobile/src-tauri/gen/android/app/build/
+extensions/browser/dist/
+extensions/browser/.output/
+extensions/browser/.packaged/
+
+# Agent and local workspace state
+.superpowers/
+.worktrees/
+.liteasy-run/
+.omx/
+tmp/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated test worksheets
+apps/desktop/scripts/retrieval-gate-worksheet.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

@@ -1,0 +1,79 @@
+name: Bug report
+description: Report something in Liteasy Desktop, Mobile, the Connector or a shared package that does not work as expected.
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Liteasy better. Please remove personal papers, notes, tokens and other private data before posting.
+        Security issues must be reported privately — see SECURITY.md.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Liteasy Desktop
+        - Liteasy Mobile
+        - Liteasy Connector (browser extension)
+        - Review MCP
+        - Shared package / other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in Settings → About, or the commit SHA for source builds.
+      placeholder: "0.2.2"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11 24H2 · macOS 15.2 (Apple Silicon) · Ubuntu 24.04 · Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Screenshots, screen recordings and logs are welcome. Logs are in Settings → About → Open logs folder.
+    validations:
+      required: true
+  - type: dropdown
+    id: account
+    attributes:
+      label: Mode
+      options:
+        - Local-only profile (not signed in)
+        - Signed in to Liteasy Cloud
+        - Not applicable
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed personal data, tokens and secrets from this report.
+          required: true

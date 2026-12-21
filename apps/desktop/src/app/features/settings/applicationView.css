@@ -1,0 +1,41 @@
+/* Browser preview zoom must retain the physical viewport height. Native webview
+   zoom already reports an adjusted viewport and does not use these overrides. */
+html[data-app-css-zoom] body,
+html[data-app-css-zoom] #root,
+html[data-app-css-zoom] .app-frame {
+  height: calc(100vh / var(--app-display-scale, 1));
+  height: calc(100dvh / var(--app-display-scale, 1));
+}
+
+/* Fluent portals inherit the same typography as their owner, including menus
+   and dialogs rendered outside app-frame. Preserve the Fluent size hierarchy. */
+html .fluent-app-root {
+  font-size: var(--fontSizeBase300, 14px);
+  line-height: var(--lineHeightBase300, 20px);
+  --fontSizeBase100: calc(10px * var(--app-font-ratio, 1));
+  --fontSizeBase200: calc(12px * var(--app-font-ratio, 1));
+  --fontSizeBase300: var(--app-font-size, 14px);
+  --fontSizeBase400: calc(16px * var(--app-font-ratio, 1));
+  --fontSizeBase500: calc(20px * var(--app-font-ratio, 1));
+  --fontSizeBase600: calc(24px * var(--app-font-ratio, 1));
+  --lineHeightBase100: calc(14px * var(--app-font-ratio, 1));
+  --lineHeightBase200: calc(16px * var(--app-font-ratio, 1));
+  --lineHeightBase300: calc(20px * var(--app-font-ratio, 1));
+  --lineHeightBase400: calc(22px * var(--app-font-ratio, 1));
+  --lineHeightBase500: calc(28px * var(--app-font-ratio, 1));
+  --lineHeightBase600: calc(32px * var(--app-font-ratio, 1));
+}
+
+.app-frame .sidebar-section-header,
+.app-frame .dock-tab {
+  font-size: calc(12px * var(--app-font-ratio, 1));
+}
+
+.app-frame .pane-header {
+  font-size: calc(16px * var(--app-font-ratio, 1));
+}
+
+/* Match browser selection ink in light/dark surfaces and Fluent portals. */
+.fluent-app-root ::selection { color: var(--colorNeutralForegroundStaticInverted); background: var(--colorBrandBackgroundStatic); text-shadow: none; }
+/* PDF text is a transparent selection layer over the original painted page. */
+.fluent-app-root .pdf-text-layer span::selection { color: transparent; background: color-mix(in srgb, var(--colorBrandBackgroundStatic) 30%, transparent); }

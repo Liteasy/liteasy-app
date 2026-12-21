@@ -1,0 +1,21 @@
+* text=auto
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+
+packages/shared/*.schema.json text eol=lf
+apps/mobile/**/*.json text eol=lf
+apps/mobile/**/*.kt text eol=lf
+apps/mobile/**/*.kts text eol=lf
+apps/mobile/**/*.gradle text eol=lf
+apps/mobile/src-tauri/gen/android/gradlew text eol=lf
+apps/desktop/src/app/features/help/manual/** text eol=lf
+apps/desktop/src/app/shared/i18n/messageTypes.ts text eol=lf
+packages/research-skills/** text eol=lf

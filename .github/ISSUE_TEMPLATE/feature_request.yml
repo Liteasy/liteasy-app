@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest a capability or improvement for Liteasy.
+title: "[Feature] "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to get done?
+      description: Describe the research or reading task and where Liteasy currently gets in the way.
+      placeholder: "When I read a survey with 80 references, I want to ..."
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle it today?
+      placeholder: "Export to Zotero and ... / ask a general chatbot / manual steps ..."
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should happen? Sketches, screenshots from other tools and workflow examples help.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Liteasy Desktop
+        - Liteasy Mobile
+        - Liteasy Connector (browser extension)
+        - Review MCP
+        - Shared package / other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions for similar requests.
+          required: true
+        - label: I am willing to help implement or test this if maintainers agree on the direction.

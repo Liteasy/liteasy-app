@@ -1,0 +1,176 @@
+.app-frame.workspace-frame {
+  --shell-top-height: 40px;
+  --shell-bottom-height: 32px;
+  --shell-horizontal-gap: 8px;
+  --shell-padding-x: 10px;
+  --shell-icon-size: 16px;
+  --shell-icon-button: 28px;
+  --shell-status-font-size: 12px;
+  grid-template-rows: var(--shell-top-height) minmax(0, 1fr) auto;
+  padding: 0;
+  background: var(--colorNeutralBackground1);
+}
+
+.workspace-command-bar,
+.file-status-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: var(--shell-horizontal-gap);
+  padding: 0 var(--shell-padding-x);
+  color: var(--colorNeutralForeground2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.workspace-command-bar {
+  height: var(--shell-top-height);
+  background: var(--bg-app-shell);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.workspace-command-bar.fui-Toolbar { padding: 0 var(--shell-padding-x); }
+
+.shell-navigation,
+.shell-commands {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--shell-horizontal-gap);
+}
+
+.shell-navigation { gap: 2px; }
+.workspace-command-bar .shell-ai-button { flex: 0 0 auto; min-width: 40px; min-height: 26px; height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; line-height: 1; font-weight: 500; background: var(--ai-accent-gradient); color: var(--text-on-accent); border-color: transparent; box-shadow: var(--shadow-xs); }
+.reader-ai-feedback { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--colorNeutralForeground2); font-size: 12px; }
+
+.workspace-command-bar .shell-icon-button {
+  width: var(--shell-icon-button);
+  min-width: var(--shell-icon-button);
+  height: var(--shell-icon-button);
+  min-height: var(--shell-icon-button);
+  padding: 0;
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground2);
+}
+
+.workspace-command-bar .shell-icon-button:disabled { color: var(--colorNeutralForegroundDisabled); }
+.workspace-command-bar .shell-icon-button:hover:not(:disabled) { background: var(--colorSubtleBackgroundHover); }
+.workspace-command-bar .shell-icon-button:active:not(:disabled) { background: var(--colorSubtleBackgroundPressed); }
+.workspace-command-bar .shell-icon-button svg { width: var(--shell-icon-size); height: var(--shell-icon-size); }
+
+.shell-workspace-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  color: var(--colorNeutralForeground1);
+}
+
+.file-status-bar {
+  min-height: var(--shell-bottom-height, 26px);
+  height: auto;
+  flex-shrink: 0;
+  padding-block: 3px;
+  white-space: normal;
+  background: var(--bg-app-shell);
+  border-top: 1px solid var(--colorNeutralStroke2);
+  font-size: var(--shell-status-font-size);
+  line-height: 18px;
+}
+
+.shell-file-details { display: flex; flex-wrap: nowrap; align-items: center; flex: 1 1 auto; min-width: 0; column-gap: var(--shell-horizontal-gap, 8px); }
+.shell-file-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--colorNeutralForeground1); }
+.shell-file-metadata { flex: 0 0 auto; min-width: 0; max-width: 60%; white-space: nowrap; color: var(--colorNeutralForeground3); }
+.shell-file-metadata,
+.shell-file-progress { overflow: hidden; text-overflow: ellipsis; }
+.shell-file-name:focus-visible { outline: 1px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+.shell-file-progress { flex: 0 0 auto; max-width: 48%; }
+.shell-file-progress.has-error { white-space: normal; overflow: visible; color: var(--colorStatusDangerForeground1); }
+.file-status-bar.is-idle { color: var(--colorNeutralForeground3); }
+
+/* A narrow workspace gutter separates rounded surfaces; the existing grid
+   and full-height resize hit targets continue to own pane sizing. */
+.workspace-frame > .app-shell {
+  min-width: 0;
+  padding: 4px 4px 4px 0;
+  column-gap: 4px;
+  background: var(--bg-app-shell);
+}
+.workspace-frame > .app-shell > .activity-bar {
+  background: var(--bg-app-shell);
+  border: 0;
+  border-right: 1px solid var(--colorNeutralStroke2);
+  border-radius: 0;
+  box-shadow: none;
+}
+.workspace-frame .dock-workspace-columns > .dock-region,
+.workspace-frame .dock-bottom-columns > .dock-region {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--colorNeutralBackground1);
+  box-shadow: none;
+}
+.workspace-frame .pane-resizer { background: transparent; border-radius: 4px; }
+.workspace-frame .pane-resizer:hover,
+.workspace-frame .pane-resizer:focus-visible { background: var(--colorBrandStroke1); }
+.workspace-frame .dock-region > .dock-region-tab-row {
+  background: var(--bg-app-shell);
+  border-bottom-color: var(--colorNeutralStroke2);
+}
+
+.shell-workspace-title[data-tauri-drag-region] { align-self: stretch; line-height: calc(var(--shell-top-height) - 1px); }
+.shell-window-controls { display: flex; align-items: center; flex: 0 0 auto; height: 100%; padding-inline-start: 6px; position: relative; }
+.shell-window-controls::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(50% - 7px); height: 14px; border-inline-start: 1px solid var(--border-default); pointer-events: none; }
+.shell-window-controls > button { width: 46px; min-width: 46px; min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 0; }
+.shell-window-controls .shell-window-close:hover { background: var(--surface-hover); color: var(--text-primary); }
+.shell-window-controls .shell-window-close:active { background: var(--surface-base); color: var(--text-primary); }
+.shell-window-error { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.shell-file-inspector { width: min(680px, calc(100vw - 24px)); padding: 0; max-height: min(680px, calc(100vh - 90px)); overflow: auto; }
+.shell-file-inspector .reading-catalog-details { border: 0; max-width: none; }
+.file-status-bar > button { flex: 0 0 auto; min-height: 28px; height: 28px; padding-block: 0; }
+
+.workspace-command-bar:has(.shell-window-controls) { padding-right: 0; }
+
+/* Equal wings keep the search field centered in the whole application title bar. */
+.shell-command-wing { display: contents; }
+.workspace-command-bar.has-global-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 30%) minmax(max-content, 1fr); grid-template-rows: minmax(0, 1fr); }
+.has-global-search .shell-command-wing { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.shell-command-wing-end { display: flex; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; padding-right: 4px; }
+.shell-command-wing-end .shell-commands { height: 100%; gap: 6px; }
+.has-global-search .shell-command-wing-end { gap: 6px; }
+.has-global-search .shell-global-search { width: 100%; min-width: 0; min-height: 28px; height: 28px; padding-block: 0; border-radius: 6px; justify-content: flex-start; font-size: clamp(12px, var(--fontSizeBase200), 16px); line-height: 20px; color: var(--colorNeutralForeground3); background: var(--bg-hover); border-color: transparent; }
+.has-global-search .shell-global-search:hover { background: var(--bg-active); border-color: var(--border-default); }
+.shell-global-search-label { white-space: nowrap; }
+.shell-global-search kbd { margin-left: auto; padding: 0 4px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--bg-sidebar); color: var(--text-muted); font: inherit; font-size: 10px; line-height: 18px; white-space: nowrap; }
+@media (max-width: 900px) { .shell-global-search kbd { display: none; } }
+@media (max-width: 600px) {
+  .workspace-command-bar.has-global-search { grid-template-columns: minmax(0, 1fr) 36px minmax(max-content, 1fr); }
+  .has-global-search .shell-global-search { padding: 4px; }
+  .shell-global-search .shell-global-search-label { display: none; }
+}
+
+@media (pointer: coarse) {
+  .file-status-bar > button { min-height: 44px; min-width: 44px; height: auto; }
+  .workspace-command-bar .shell-icon-button, .has-global-search .shell-global-search, .workspace-command-bar .shell-ai-button { min-width: 44px; min-height: 44px; }
+  .app-frame.workspace-frame { --shell-top-height: 48px; --shell-icon-button: 44px; }
+}
+
+/* Background hierarchy remains attached to content when panels are docked elsewhere. */
+.workspace-frame .pane.left:not(.assistant-only-pane) { background: var(--bg-sidebar); }
+.workspace-frame .assistant-only-pane { background: var(--bg-panel-secondary); }
+.workspace-frame .activity-button { color: var(--text-secondary); border-radius: 6px; }
+.activity-unread-badge { position: absolute; top: 2px; right: 1px; min-width: 14px; max-width: 24px; padding: 0 3px; border-radius: 8px; background: var(--colorPaletteRedBackground3); color: var(--colorNeutralForegroundOnBrand); font-size: 9px; line-height: 14px; text-align: center; pointer-events: none; }
+.workspace-frame .activity-bar .activity-button.active { background: var(--bg-selected-accent); color: var(--accent-primary); }
+.workspace-frame .activity-button.active::before { content: ""; position: absolute; left: -6px; top: 11px; bottom: 11px; width: 3px; border-radius: 4px; background: var(--accent-primary); pointer-events: none; }
+.workspace-frame .shell-ai-button:hover:not(:disabled) { box-shadow: 0 0 0 3px var(--ai-focus-ring); }
+.reader-ai-action.fui-Button { color: var(--ai-accent); background: var(--ai-surface-subtle); border: 1px solid var(--ai-border-subtle); border-radius: 6px; font-weight: 600; }
+.reader-ai-action.fui-Button:hover:not(:disabled) { color: var(--ai-accent); background: var(--ai-surface-subtle); box-shadow: 0 0 0 3px var(--ai-focus-ring); }
+.pdf-reader .pdf-reader-toolbar-wrap { background: var(--bg-elevated); border-bottom-color: var(--border-subtle); box-shadow: var(--shadow-xs); }
+.pdf-reader .pdf-reader-toolbar { gap: 8px; padding: 5px 8px; }
+.pdf-reader .pdf-reader-tools { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding-inline-end: 8px; border-inline-end: 1px solid var(--border-subtle); }
+.pdf-reader .pdf-left-sidebar { background: var(--bg-panel-secondary); }
+.pdf-reader .pdf-page-count, .pdf-reader .pdf-zoom-value { font-variant-numeric: tabular-nums; font-weight: 500; }

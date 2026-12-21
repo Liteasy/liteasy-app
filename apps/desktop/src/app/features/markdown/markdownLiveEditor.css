@@ -1,0 +1,46 @@
+.markdown-live-editor { display: flex; flex-direction: column; min-width: 0; min-height: 160px; overflow: hidden; border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); }
+.markdown-live-host { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.markdown-live-editor .cm-editor { height: 100%; outline: none; }
+.markdown-live-editor .cm-scroller { font: inherit; font-family: var(--reader-font-family, inherit); font-size: var(--markdown-font-size, 16px); line-height: 1.7; overflow: auto; scrollbar-gutter: stable; }
+.markdown-live-editor .cm-content { padding: 16px 20px 40px; caret-color: var(--colorNeutralForeground1); }
+.markdown-live-editor .cm-line { padding: 0; }
+.markdown-live-editor .cm-cursor { border-left-color: var(--colorNeutralForeground1); }
+.markdown-live-editor .cm-selectionBackground, .markdown-live-editor .cm-content ::selection { background: var(--colorBrandBackground2) !important; }
+.markdown-live-preview { padding: 2px 0; overflow-wrap: anywhere; cursor: text; }
+/* Blank source lines already separate blocks. Add only the heading rhythm that
+   would otherwise be lost when every block is a separate Markdown root. */
+.markdown-live-preview:has(h1, h2, h3, h4, h5, h6):not([data-source-from="0"]) { padding-top: .6em; }
+.markdown-live-preview .markdown-content > :first-child { margin-top: 0; }
+.markdown-live-preview .markdown-content > :last-child { margin-bottom: 0; }
+.markdown-live-preview img { max-width: 100%; }
+.markdown-save-status { color: var(--colorNeutralForeground3); font-size: 12px; }
+.notes-editor .markdown-live-editor { flex: 1; height: 100%; min-height: 200px; }
+.markdown-live-editor.is-compact { min-height: 0; border: 0; background: transparent; }
+.markdown-live-editor.is-compact .cm-content { padding: 4px 8px 12px; }
+.markdown-live-editor.is-compact .cm-scroller { font: inherit; }
+.external-note-source.markdown-live-editor { min-height: 0; }
+.external-note-source .cm-content { box-sizing: border-box; width: 100%; max-width: 900px; margin-inline: auto; padding: 24px 32px 60px; }
+@media (max-width: 760px) { .external-note-source .cm-content { padding-inline: 16px; } }
+.extension-markdown-editor .markdown-live-editor { height: 320px; }
+.paper-reading-comment-editor .markdown-live-editor { height: 220px; }
+.object-tool-panel .markdown-live-editor { min-width: 200px; height: 260px; flex: 1; }
+.pdf-entry-review .markdown-live-editor { height: 220px; }
+
+.pdf-text-box-live-editor, .pdf-text-box-live-editor .markdown-live-editor { height: 100%; min-height: 0; border: 0; background: transparent; }
+.pdf-text-box-live-editor .cm-content { padding: 4px; }
+.pdf-text-box-live-editor .cm-scroller { font-size: var(--pdf-text-size, 12px); }
+.context-asset-note .markdown-live-editor { height: 260px; }
+
+.note-split-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; min-height: 0; }
+.note-split-columns > section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.note-split-columns > section + section { border-left: 1px solid var(--colorNeutralStroke2); }
+.note-split-columns header { padding: 8px 12px; border-bottom: 1px solid var(--colorNeutralStroke2); font-weight: 600; }
+.note-split-source, .note-split-rich { flex: 1; min-height: 0; }
+.note-split-source { overflow: hidden; }
+.note-split-rich { overflow: auto; scrollbar-gutter: stable; }
+.note-split-rich .ProseMirror { min-height: 100%; padding: 12px 16px 32px; box-sizing: border-box; outline: none; overflow-wrap: anywhere; }
+.note-split-rich .ProseMirror img { max-width: 100%; }
+.note-split-rich .ProseMirror table { border-collapse: collapse; width: 100%; }
+.note-split-rich .ProseMirror :is(th, td) { border: 1px solid var(--colorNeutralStroke2); padding: 4px; }
+.note-split-rich .ProseMirror blockquote { border-left: 3px solid var(--colorNeutralStroke2); margin-left: 0; padding-left: 12px; }
+.note-rich-task { list-style: none; display: flex; gap: 8px; align-items: baseline; }

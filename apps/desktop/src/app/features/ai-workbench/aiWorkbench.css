@@ -1,0 +1,53 @@
+.ai-workbench-dialog { container: ai-workbench / inline-size; }
+.ai-workbench-dialog button { color: var(--colorNeutralForeground1); }
+.ai-workbench-dialog button:disabled { color: var(--colorNeutralForegroundDisabled); }
+.ai-paper-confirm button:not(:disabled):last-child { color: var(--colorNeutralForegroundOnBrand); }
+.ai-workbench-brand { color: var(--colorBrandForeground1); font-weight: 800; margin-right: 6px; }
+.ai-workbench-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; }
+.ai-workbench-content h3 { font-size: 14px; margin: 4px 0 12px; }
+.ai-workbench-papers { display: flex; flex-direction: column; min-width: 0; }
+.ai-workbench-capabilities { border-left: 1px solid var(--colorNeutralStroke2); padding-left: 24px; min-width: 0; max-height: min(66vh, 610px); overflow: auto; }
+.ai-paper-picker-scroll { height: min(45vh, 420px); overflow: auto; padding: 4px 2px; }
+.ai-paper-row { border-radius: 4px; margin: 2px 0; }
+.ai-paper-row.selected { background: var(--colorBrandBackground2); }
+.ai-paper-row > div { width: 100%; }
+.ai-paper-label { display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.ai-paper-label strong { font-size: 13px; font-weight: 600; }
+.ai-paper-label small, .ai-workbench-muted, .ai-capability small { color: var(--colorNeutralForeground3); font-size: 12px; line-height: 1.6; }
+.ai-paper-folder .ai-folder-toggle { display: flex; align-items: center; gap: 6px; padding: 7px 4px; cursor: pointer; }
+.ai-folder-chevron { flex: 0 0 12px; }
+.ai-folder-toggle[aria-expanded="true"] .ai-folder-chevron { transform: rotate(90deg); }
+.ai-paper-folder > div { padding-left: 12px; }
+.ai-paper-confirm { display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--colorNeutralStroke2); }
+.ai-paper-confirm > span { flex: 1; font-size: 12px; }
+.ai-confirmed-papers { margin: 0 0 12px; padding-left: 18px; max-height: 80px; overflow: auto; font-size: 12px; }
+.ai-capability-list { display: grid; gap: 8px; }
+.ai-capability-list .ai-capability { justify-content: flex-start; text-align: left; padding: 10px 12px; gap: 10px; }
+.ai-capability span > strong, .ai-capability small { display: block; }
+.ai-workbench-result { font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--colorNeutralBackground3); border-radius: 4px; padding: 10px; }
+@container ai-workbench (max-width: 640px) {
+  .ai-workbench-content { grid-template-columns: minmax(0, 1fr); max-height: 75vh; overflow: auto; gap: 12px; }
+  .ai-paper-picker-scroll { height: 25vh; }
+  .ai-workbench-capabilities { border-left: 0; border-top: 1px solid var(--colorNeutralStroke2); padding: 12px 0 0; max-height: none; }
+}
+
+.ai-generation-options { display: grid; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--colorNeutralStroke2); }
+.ai-capability[aria-pressed="true"] { border-color: var(--colorBrandStroke1); background: var(--colorBrandBackground2); }
+.assistant-generation-confirmation, .artifact-task-panel { display: grid; gap: 10px; border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; padding: 12px; }
+.assistant-generation-confirmation dl { display: grid; gap: 7px; margin: 0; font-size: 12px; }
+.assistant-generation-confirmation dl > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.assistant-generation-confirmation dt { color: var(--colorNeutralForeground3); }
+.assistant-generation-confirmation dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-generation-confirmation-actions, .artifact-task-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.artifact-task-panel h2, .artifact-task-panel h3 { margin: 0; }
+.artifact-task-panel h2 span { color: var(--colorBrandForeground1); }
+.artifact-task-panel > section { display: grid; gap: 8px; }
+.artifact-task-row { display: grid; gap: 6px; border: 1px solid var(--colorNeutralStroke2); border-radius: 4px; padding: 10px; }
+.artifact-task-row p { margin: 0; color: var(--colorNeutralForeground2); font-size: 12px; }
+.artifact-task-row details { font-size: 12px; }
+
+.ai-folder-toggle.fui-Button { width: 100%; justify-content: flex-start; text-align: start; }
+.ai-paper-folder > div[hidden] { display: none; }
+
+.ai-paper-confirm { flex-wrap: wrap; }
+@media (min-width: 850px) { .ai-capability-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

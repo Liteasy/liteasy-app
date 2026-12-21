@@ -1,0 +1,109 @@
+name: Desktop frontend checks
+
+on:
+  workflow_call:
+    inputs:
+      full-tests:
+        description: Run both shards of the complete desktop suite.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: L1 - Configuration and types
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Validate workflow syntax
+        run: bash .github/scripts/lint-workflows.sh
+      - name: Check CI result gate
+        run: node --test .github/scripts/*.test.mjs
+      - uses: ./.github/actions/setup-desktop
+      - name: Verify resources, generated contracts and TypeScript
+        working-directory: apps/desktop
+        run: npm run ci:contracts
+      - name: Enforce content and asset contracts
+        working-directory: apps/desktop
+        run: npm run ci:content
+      - name: Enforce document export contracts
+        working-directory: apps/desktop
+        run: npm run ci:export
+      - name: Check UI state and geometry contracts
+        working-directory: apps/desktop
+        run: npm run ci:ui
+      - name: Check Windows resource and module naming regressions
+        working-directory: apps/desktop
+        run: npm run ci:smoke
+
+  tests:
+    name: L2 - Desktop tests (${{ matrix.shard }}/2)
+    if: ${{ inputs.full-tests }}
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      # Keep both failure reports if one shard fails. No tests are omitted.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: ./.github/actions/setup-desktop
+      - name: Run complete desktop suite shard
+        run: npm test -- --shard=${{ matrix.shard }}/2 --reporter=default --reporter=junit --outputFile.junit=test-results/unit-${{ matrix.shard }}.xml
+      - name: Upload test report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: desktop-tests-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: apps/desktop/test-results/unit-*.xml
+          retention-days: 7
+          if-no-files-found: error
+
+  ui-browser:
+    name: L1 - UI browser contracts (${{ matrix.shard }}/2)
+    needs: contracts
+    runs-on: ubuntu-24.04
+    # Ubuntu mirror downloads can consume ten minutes before browser tests begin.
+    timeout-minutes: 30
+    strategy:
+      # The complete browser suite now exceeds twelve minutes locally.
+      # Split files without omitting tests; preserve evidence from both shards.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: ./.github/actions/setup-desktop
+      - name: Install Chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Chromium installation failed on attempt $attempt. Retrying."
+              sleep "$((attempt * 15))"
+            fi
+          done
+          exit 1
+      - name: Exercise real UI components and Dock
+        run: npm run ci:ui-browser -- --shard=${{ matrix.shard }}/2
+      - name: Preserve UI evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: desktop-ui-browser-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: apps/desktop/test-results/ui-browser-ci
+          retention-days: 7
+          if-no-files-found: error

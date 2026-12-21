@@ -1,0 +1,172 @@
+/* Product roles map to the existing Fluent provider, including its portal class. */
+.fui-FluentProvider {
+  --surface-app: var(--bg-app-shell, var(--colorNeutralBackground2));
+  --surface-canvas: var(--bg-reader, var(--colorNeutralBackground3));
+  --surface-base: var(--colorNeutralBackground1);
+  --surface-raised: var(--colorNeutralBackground1);
+  --surface-overlay: var(--colorNeutralBackground1);
+  --text-primary: var(--colorNeutralForeground1);
+  --text-secondary: var(--colorNeutralForeground2);
+  --border-subtle: var(--colorNeutralStroke2);
+  --border-control: var(--colorNeutralStroke1);
+  --surface-hover: var(--colorNeutralBackground1Hover);
+  --surface-selected: var(--colorBrandBackground2);
+  --text-selected: var(--colorBrandForeground2);
+  --focus-ring: var(--colorStrokeFocus2);
+  --status-danger: var(--colorPaletteRedForeground1);
+  --status-warning: var(--colorPaletteDarkOrangeForeground1);
+  --status-success: var(--colorPaletteGreenForeground1);
+  --layer-reading: 0;
+  --layer-panel: 1;
+  --layer-toolbar: 2;
+  /* Internal links must stay clickable over highlights and AI marks (layer 3). */
+  --layer-pdf-link: 4;
+  --layer-overlay: 1000;
+  /* Compatibility names retain their consumers while sharing the Fluent palette. */
+  --paper-0: var(--surface-app);
+  --paper-1: var(--surface-base);
+  --paper-2: var(--surface-canvas);
+  --surface-1: var(--surface-base);
+  --surface-2: var(--surface-canvas);
+  --ink-1: var(--text-primary);
+  --ink-2: var(--text-secondary);
+  --ink-3: var(--colorNeutralForeground3);
+  --line-1: var(--border-subtle);
+  --line-2: var(--border-control);
+  --hover-surface: var(--surface-hover);
+  --selection-surface: var(--surface-selected);
+  --accent-1: var(--colorBrandForeground1);
+  --danger-ink: var(--status-danger);
+  --warning-ink: var(--status-warning);
+  --success-ink: var(--status-success);
+  --button-background: var(--surface-base);
+  --button-hover-background: var(--surface-hover);
+  --space-control: 8px;
+  --space-group: 16px;
+  --control-size: max(32px, calc(var(--lineHeightBase300) + 12px));
+  --control-size-compact: max(28px, calc(var(--lineHeightBase300) + 6px));
+  --radius-control: 6px;
+  --radius-surface: 8px;
+}
+.product-action { min-height: var(--control-size); white-space: normal; overflow-wrap: anywhere; text-decoration: none; border-radius: var(--radius-control); }
+.product-icon-action { min-width: var(--control-size); min-height: var(--control-size); }
+/* Native controls without a component style inherit the same chrome defaults.
+   Fluent's inner inputs and reading/document links keep their own semantics. */
+.fui-FluentProvider :where(button:not([class]), .btn-link) { font: inherit; padding: 6px 10px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--bg-canvas-primary); color: var(--text-primary); cursor: pointer; text-decoration: none; }
+.fui-FluentProvider :where(button:not([class]), .btn-link):hover:not(:disabled) { background: var(--bg-hover); }
+.fui-FluentProvider :is(button, .fui-Button, [role="button"]):is(:disabled, [aria-disabled="true"]) {
+  background: var(--bg-sidebar);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.fui-FluentProvider :is(.fui-Input, .fui-Textarea, .fui-Dropdown, .fui-Select, .fui-Combobox, .fui-SpinButton) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--radius-control);
+  border-color: var(--border-default);
+  background-color: var(--bg-canvas-primary);
+  transition: var(--transition-surface);
+}
+.fui-FluentProvider :is(.fui-Input, .fui-Textarea, .fui-Dropdown, .fui-Select, .fui-Combobox, .fui-SpinButton):focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--border-focus) 15%, transparent);
+}
+.fui-FluentProvider :is(.fui-Input, .fui-Textarea, .fui-Dropdown, .fui-Select, .fui-Combobox, .fui-SpinButton):is(:has(:disabled), :has([readonly])) { background-color: var(--bg-sidebar); }
+.fui-FluentProvider :is(.fui-Input, .fui-Textarea, .fui-Dropdown, .fui-Select, .fui-Combobox, .fui-SpinButton):is([aria-invalid="true"], :has([aria-invalid="true"])) { border-color: var(--notice-error-text); }
+.fui-Combobox > input, .fui-SpinButton > input { min-width: 0; }
+.fui-FluentProvider :where(input:not([class]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select:not([class]), textarea:not([class])) { box-sizing: border-box; max-width: 100%; padding: 6px 8px; background: var(--bg-canvas-primary); border: 1px solid var(--border-default); border-radius: var(--radius-control); color: var(--text-primary); font: inherit; }
+.fui-FluentProvider :where(button:not([class]), .btn-link, input:not([class]), select:not([class]), textarea:not([class])):focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.product-action[data-density="compact"], .product-icon-action[data-density="compact"] { min-height: var(--control-size-compact); height: auto; line-height: var(--lineHeightBase300); padding-block: 2px; }
+.product-icon-action[data-density="compact"] { min-width: var(--control-size-compact); width: var(--control-size-compact); padding: 4px; }
+.product-contextual-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; opacity: 0; pointer-events: none; }
+.product-contextual-owner:hover:not(:has(.product-contextual-owner:hover)) > .product-contextual-actions,
+.product-contextual-owner:focus-within:not(:has(.product-contextual-owner:focus-within)) > .product-contextual-actions,
+.product-contextual-actions:focus-within,
+.product-contextual-actions[data-revealed="true"] { opacity: 1; pointer-events: auto; }
+@media (hover: none), (pointer: coarse) { .product-contextual-actions { opacity: 1; pointer-events: auto; } }
+.product-surface-header { display: flex; align-items: center; gap: var(--space-control); min-width: 0; }
+.product-surface-header h2 { margin: 0; flex: 1; min-width: 0; font-size: var(--fontSizeBase400); line-height: 1.4; overflow-wrap: anywhere; }
+.product-surface-actions, .product-action-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-control); }
+.product-surface-actions { justify-content: flex-end; padding-top: var(--space-control); flex-shrink: 0; }
+.product-action-chips > * { min-width: 0; }
+.product-generation-composer { width: 100%; min-width: 0; }
+.product-context-summary { color: var(--text-secondary); font-size: var(--fontSizeBase200); line-height: 1.5; overflow-wrap: anywhere; }
+/* Chrome sections and pickers use Fluent portals and theme tokens. */
+.product-disclosure-section { min-width: 0; font-size: var(--fontSizeBase200); }
+.product-disclosure-section .fui-AccordionHeader > button { min-block-size: var(--control-size); height: auto; padding: 6px 8px; font: inherit; font-weight: 600; border-radius: var(--radius-control); color: var(--text-secondary); background: transparent; transition: var(--transition-surface); }
+.product-disclosure-section .fui-AccordionHeader > button:hover { background: var(--bg-hover); }
+.product-disclosure-section .fui-AccordionPanel { margin-inline: 8px; padding-block: 8px; }
+.product-disclosure-section [hidden] { display: none; }
+.product-info-popover, .product-filter-popover { max-width: min(360px, calc(100vw - 24px)); max-height: min(600px, calc(100dvh - 24px)); overflow: auto; border-radius: 8px; font-size: var(--fontSizeBase300); line-height: 1.5; overflow-wrap: anywhere; }
+.product-filter-popover { display: grid; gap: 12px; }
+.product-option-picker-field { display: inline-flex; flex-direction: column; min-width: 0; max-width: 100%; position: relative; }
+.product-option-picker.fui-Dropdown { min-width: min(12rem, 100%); max-width: 100%; width: auto; min-block-size: var(--control-size); border-radius: var(--radius-control); font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); }
+.product-option-picker-field[data-density="compact"] > .product-option-picker.fui-Dropdown { min-block-size: var(--control-size-compact); }
+.product-option-picker > button { min-width: 0; height: auto; font: inherit; font-weight: 400; white-space: normal; overflow-wrap: anywhere; padding-block: 4px; }
+.product-option-listbox { max-height: min(320px, calc(100dvh - 24px)); overflow-y: auto; border-radius: 8px; max-width: calc(100vw - 24px); }
+.product-option-text { display: flex; flex-direction: column; overflow-wrap: anywhere; min-width: 0; font-weight: 400; }
+.product-option-text small { color: var(--text-secondary); font-size: var(--fontSizeBase200); }
+.product-validation-proxy { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; inset: 0; }
+.product-field-error { color: var(--status-danger); font-size: var(--fontSizeBase200); }
+@media (pointer: coarse) { .product-option-picker.fui-Dropdown, .product-option-picker > button, .product-disclosure-section .fui-AccordionHeader > button { min-block-size: 44px; } .product-option-listbox .fui-Option { min-block-size: 44px; } }
+@media (forced-colors: active) { .product-option-picker { border-color: ButtonText; } }
+.product-inline-notice { display: flex; align-items: start; gap: var(--space-control); padding: var(--space-control); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); color: var(--text-primary); background: var(--surface-base); overflow-wrap: anywhere; }
+.product-inline-notice { flex-wrap: wrap; min-width: 0; }
+.product-inline-notice > span:not(.product-notice-icon) { flex: 1 1 120px; }
+.product-inline-notice > span:not(.product-notice-icon) { min-width: 0; }
+.product-notice-icon { display: inline-flex; flex: 0 0 auto; font-size: 18px; margin-top: 1px; }
+.product-inline-notice[data-intent="error"] { border-color: var(--notice-error-border); background: var(--notice-error-bg); color: var(--notice-error-text); }
+.product-inline-notice[data-intent="warning"] { border-color: var(--status-warning); }
+.product-inline-notice[data-intent="success"] { border-color: var(--status-success); }
+.product-inline-notice[data-intent="normal"] { border: 0; padding: 0; color: var(--text-secondary); }
+.product-reading-surface { color: var(--text-primary); background: var(--surface-base); min-width: 0; line-height: 1.65; }
+.fui-PopoverSurface.product-overlay-popover { display: flex; flex-direction: column; gap: var(--space-group); width: 448px; max-width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: var(--space-group); box-sizing: border-box; border-radius: var(--radius-surface); color: var(--text-primary); background: var(--surface-overlay); border: 1px solid var(--border-control); box-shadow: var(--shadow16); }
+.product-overlay-popover[data-layout="side"] { height: calc(100dvh - 24px); }
+.product-overlay-content { min-width: 0; min-height: 0; overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.product-overlay-content > * + * { margin-top: var(--space-group); }
+.fui-DialogSurface.product-overlay-sheet { width: calc(100vw - 24px); max-width: 520px; max-height: calc(100dvh - 24px); margin: 12px auto; box-sizing: border-box; border-radius: var(--radius-surface); }
+.fui-DialogBody.product-overlay-body { min-height: 0; max-height: calc(100dvh - 72px); grid-template-rows: auto minmax(0, 1fr) auto; }
+.fui-DialogActions.product-overlay-actions { display: flex; flex-wrap: wrap; gap: var(--space-control); }
+@media (pointer: coarse) { .product-action, .product-icon-action, .product-action[data-density="compact"], .product-icon-action[data-density="compact"] { min-height: 44px; min-width: 44px; height: auto; } }
+@media (prefers-reduced-motion: reduce) { .product-overlay-popover, .product-overlay-sheet { animation: none; transition: none; } }
+@media (forced-colors: active) { .product-inline-notice, .product-overlay-popover, .product-overlay-sheet { border: 1px solid CanvasText; } .product-action:focus-visible, .product-icon-action:focus-visible { outline: 2px solid Highlight; } }
+
+.quick-ask-surface { display: flex; flex-direction: column; gap: var(--space-group); min-width: 0; max-width: 100%; }
+.quick-ask-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; color: var(--text-secondary); line-height: 1.6; overflow-wrap: anywhere; }
+.quick-ask-excerpt-full { display: block; -webkit-line-clamp: unset; white-space: pre-wrap; max-height: 30vh; overflow: auto; }
+.quick-ask-surface .content-view, .quick-ask-surface .markdown-content { min-width: 0; max-width: 100%; }
+.quick-ask-surface pre, .quick-ask-surface table { max-width: 100%; overflow: auto; }
+
+.product-error-surface { display:contents; }
+.product-surface-failure { padding:16px; color:var(--text-primary); overflow-wrap:anywhere; }
+
+.product-modal.fui-DialogSurface { box-sizing: border-box; width: min(560px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--border-default); border-radius: var(--radius-surface); background: var(--bg-canvas-primary); color: var(--text-primary); box-shadow: var(--shadow-floating); }
+.product-modal-body.fui-DialogBody { max-height: calc(100dvh - 66px); min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
+.product-modal .fui-DialogTitle { font-size: var(--fontSizeBase400); line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.product-modal-content.fui-DialogContent { display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; overflow: auto; padding: 2px; overflow-wrap: anywhere; }
+.product-modal-content :is(p, dl) { margin: 0; line-height: 1.6; }
+.product-modal-content > p { color: var(--text-secondary); font-size: var(--fontSizeBase200); }
+.product-modal-content :is(form, .product-modal-fields) { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.product-modal-content .fui-Field { min-width: 0; }
+.product-modal-content .product-option-picker-field { width: 100%; }
+.product-modal-content dl { display: grid; gap: 8px; padding: 12px; border-radius: 6px; background: var(--bg-sidebar); }
+.product-modal-content dt { color: var(--text-muted); font-size: var(--fontSizeBase200); }
+.product-modal-content dd { margin: 0 0 8px; }
+.product-modal-actions.fui-DialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.product-action[data-intent="danger"]:not(:disabled) { color: var(--status-danger); border-color: var(--notice-error-border); }
+.product-action[data-intent="danger"]:hover:not(:disabled) { background: var(--notice-error-bg); }
+@media (max-width: 440px) { .product-modal.fui-DialogSurface { padding: 16px; } .product-modal-body.fui-DialogBody { max-height: calc(100dvh - 58px); } }
+@media (forced-colors: active) { .product-modal.fui-DialogSurface { border-color: CanvasText; } }
+
+.product-control-toolbar { display: flex; gap: 8px; align-items: center; min-width: 0; flex-wrap: wrap; }
+.product-control-toolbar[data-density="compact"] > .fui-Input { min-height: var(--control-size-compact); font-size: var(--fontSizeBase300); }
+.product-control-toolbar > .fui-Input { flex: 1 1 12rem; min-width: 0; margin: 0; }
+.product-control-toolbar .product-option-picker { min-width: 7rem; }
+
+/* A toolbar establishes density for Fluent inputs and product controls together. */
+.product-control-toolbar > .fui-Input { min-height: var(--control-size); font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); }
+.product-control-toolbar[data-density="compact"] > .fui-Input { min-height: var(--control-size-compact); }
+.product-control-toolbar[data-density="compact"] .product-option-picker > button { padding-block: 2px; }
+@media (pointer: coarse) { .fui-FluentProvider { --control-size: max(44px, calc(var(--lineHeightBase300) + 8px)); --control-size-compact: var(--control-size); } }

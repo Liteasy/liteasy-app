@@ -1,0 +1,31 @@
+{
+  "name": "liteasy-app",
+  "version": "0.2.2",
+  "private": true,
+  "description": "Open-source client workspace for Liteasy — AI-native literature reading, notes and research.",
+  "license": "MPL-2.0",
+  "homepage": "https://liteasyclaw.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Liteasy/liteasy-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Liteasy/liteasy-app/issues"
+  },
+  "engines": {
+    "node": ">=22.23.2"
+  },
+  "scripts": {
+    "install:all": "npm ci --prefix apps/desktop && npm ci --prefix apps/mobile && npm ci --prefix extensions/browser && npm ci --prefix services/review-mcp",
+    "dev:desktop": "npm run dev --prefix apps/desktop",
+    "dev:mobile": "npm run dev --prefix apps/mobile",
+    "build:desktop": "npm run build --prefix apps/desktop",
+    "test:desktop": "npm run test --prefix apps/desktop",
+    "test:mobile": "npm run test --prefix apps/mobile",
+    "test:connector": "npm run test --prefix extensions/browser",
+    "test:review-mcp": "npm run test --prefix services/review-mcp",
+    "verify:desktop": "npm run ci:smoke --prefix apps/desktop && npm run build --prefix apps/desktop",
+    "lint:workflows": "bash .github/scripts/lint-workflows.sh",
+    "test:ci-scripts": "node --test .github/scripts/check-clean.test.mjs .github/scripts/installer-policy.test.mjs .github/scripts/platform-candidate.test.mjs .github/scripts/require-ci-success.test.mjs"
+  }
+}

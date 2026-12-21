@@ -1,0 +1,12 @@
+# Default owners for the open-source client workspace.
+* @Hash012
+
+# Client applications and shared packages.
+/apps/desktop/ @Hash012
+/apps/mobile/ @Hash012
+/extensions/browser/ @Hash012
+/packages/ @Hash012
+/services/review-mcp/ @Hash012
+
+# CI, release and repository governance.
+/.github/ @Hash012

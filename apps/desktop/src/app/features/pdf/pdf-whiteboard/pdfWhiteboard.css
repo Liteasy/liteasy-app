@@ -1,0 +1,242 @@
+.pdf-whiteboard {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line-1);
+  background: var(--bg-canvas-primary);
+  box-shadow: none;
+  outline: none;
+}
+
+.pdf-whiteboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--line-1);
+  background: var(--bg-sidebar);
+}
+
+.pdf-whiteboard-header > div {
+  display: grid;
+  min-width: 0;
+}
+
+.pdf-whiteboard-header strong {
+  color: var(--ink-1);
+  font-size: 13px;
+}
+
+.pdf-whiteboard-header small {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-whiteboard-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+}
+
+.pdf-whiteboard-toolbar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 10px;
+}
+
+.pdf-whiteboard-canvas {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-canvas-primary);
+}
+
+.pdf-whiteboard-empty {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(260px, 80%);
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.pdf-whiteboard-empty strong {
+  color: var(--ink-1);
+  font-size: 14px;
+}
+
+.pdf-whiteboard-node {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 7px;
+  background: var(--bg-canvas-primary);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-1);
+}
+
+.pdf-whiteboard-node.is-selected {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px var(--badge-border), var(--shadow-card);
+}
+.pdf-whiteboard-editor { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pdf-whiteboard-editor > :is(.markdown-live-editor, .markdown-source-editor) { flex: 1; min-height: 0; }
+.pdf-whiteboard-editor > button { flex: 0 0 auto; align-self: flex-end; }
+
+.pdf-whiteboard-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 26px;
+  padding: 2px 4px 2px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+  color: var(--ink-2);
+  cursor: grab;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pdf-whiteboard-node-header button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pdf-whiteboard-node-header button:hover {
+  background: var(--bg-hover);
+  color: var(--status-danger);
+}
+
+.pdf-whiteboard-node textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-1);
+  font: inherit;
+  line-height: 1.45;
+  padding: 8px;
+}
+
+.pdf-whiteboard-markdown {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: text;
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.pdf-whiteboard-markdown .pdf-annotation-markdown {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.pdf-whiteboard-markdown .pdf-annotation-markdown > :first-child {
+  margin-top: 0;
+}
+
+.pdf-whiteboard-markdown .pdf-annotation-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.pdf-whiteboard-node.is-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.pdf-whiteboard-literature-card,
+.pdf-whiteboard-extension-card {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 10px;
+}
+
+.pdf-whiteboard-literature-card small,
+.pdf-whiteboard-extension-card small {
+  color: var(--ink-2);
+}
+
+.pdf-whiteboard-node .react-flow__handle {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg-canvas-primary);
+  background: var(--accent-1);
+}
+
+.pdf-whiteboard .react-flow__edge-path {
+  stroke: var(--text-secondary);
+  stroke-width: 1.6;
+}
+
+.pdf-whiteboard .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+}
+
+.pdf-whiteboard-status {
+  min-height: 25px;
+  overflow: hidden;
+  padding: 5px 8px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+  color: var(--ink-2);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.pdf-whiteboard .react-flow__controls { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-elevated); backdrop-filter: blur(12px); box-shadow: var(--shadow-floating); }
+.pdf-whiteboard .react-flow__controls-button { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); fill: currentColor; }
+.pdf-whiteboard .react-flow__controls-button:hover { background: var(--bg-hover); }
+.pdf-whiteboard .react-flow__controls-button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+@media (pointer: coarse) { .pdf-whiteboard .react-flow__controls-button { width: 44px; height: 44px; } }
