@@ -8,7 +8,7 @@ for (const theme of ["light", "dark"] as const) {
       localStorage.setItem("liteasy.view-settings.v1", JSON.stringify({ "view.theme": value }));
       localStorage.setItem("liteasy.account.suppress-login-reminder.v1", "true");
     }, theme);
-    const pdf = await readFile(resolve("../../../../../fixtures/pdf-selection/glyph-boundaries.pdf"));
+    const pdf = await readFile(resolve("../../fixtures/pdf-selection/glyph-boundaries.pdf"));
     await page.route("**/manual-preview/das24a.pdf", (route) => route.fulfill({ body: pdf, contentType: "application/pdf" }));
     await page.setViewportSize({ width: 1440, height: 850 });
     await page.goto("/?pdf-highlight-fixture#selection-menu");

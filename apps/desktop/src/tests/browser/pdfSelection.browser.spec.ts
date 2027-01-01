@@ -13,7 +13,7 @@ for (const scenario of [
 ]) {
   test(`PDF glyph boundaries agree with copied and saved text (${scenario.zoom}%, reverse=${scenario.reverse})`, async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    const pdf = await readFile(resolve("../../../../../fixtures/pdf-selection/glyph-boundaries.pdf"));
+    const pdf = await readFile(resolve("../../fixtures/pdf-selection/glyph-boundaries.pdf"));
     await page.route("**/manual-preview/das24a.pdf", (route) => route.fulfill({ body: pdf, contentType: "application/pdf" }));
     await page.setViewportSize({ height: 1220, width: 2048 });
     await page.goto("/?pdf-highlight-fixture");

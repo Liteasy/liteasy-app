@@ -4,7 +4,7 @@ for (const width of [320, 360, 720]) for (const theme of ["light", "dark"]) {
   test(`unified content ${width}px ${theme}: import, pin, multiple reads, safe table, source`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(`/src/tests/browser/fixtures/unified-content.html?theme=${theme}`);
-    await page.getByLabel("导入 Markdown").setInputFiles(resolve("../../../../../fixtures/unified-content/mixed-content.md"));
+    await page.getByLabel("导入 Markdown").setInputFiles(resolve("../../fixtures/unified-content/mixed-content.md"));
     await expect(page.getByRole("status")).toHaveText("已导入并固定上下文，保留 2 次读取");
     await page.getByRole("button", { name: /1 篇来源.*2 处引用/ }).click();
     await page.getByRole("button", { name: "查看全部证据" }).click();

@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
 
 test("real print preserves rich content, repeated table headers, code and bounded wide formula source", async ({ page, browser }, info) => {
-  const rich = await readFile(resolve("../../../../../fixtures/document-export/ui-root-cause-rich.md"), "utf8");
+  const rich = await readFile(resolve("../../fixtures/document-export/ui-root-cause-rich.md"), "utf8");
   const formula = Array.from({ length: 50 }, (_, index) => `x_{${index}}`).join("+");
   const rows = Array.from({ length: 100 }, (_, index) => `| ROW-${String(index).padStart(3, "0")} | 合成记录 ${index} |`).join("\n");
   const source = `${rich}\n\n## 连续表格\n\n| 行编号 | 合成内容 |\n|---|---|\n${rows}\n\n## WIDE-FORMULA-HEADING\n\n$$\n${formula}\n$$\n\nPRINT-END-MARKER`;

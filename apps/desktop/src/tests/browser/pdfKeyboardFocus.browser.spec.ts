@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 for (const zoom of [1.25, 1.5, 2]) {
   test(`document find keeps IME and return focus at ${zoom * 100}% CSS zoom`, async ({ page }) => {
-    const bytes = await readFile(resolve("../../../../../fixtures/pdf-selection/glyph-boundaries.pdf"));
+    const bytes = await readFile(resolve("../../fixtures/pdf-selection/glyph-boundaries.pdf"));
     await page.route("**/manual-preview/das24a.pdf", (route) => route.fulfill({ body: bytes, contentType: "application/pdf" }));
     await page.setViewportSize({ width: 1680, height: 1050 });
     const documentResponse = page.waitForResponse((response) => response.url().endsWith("/manual-preview/das24a.pdf"));

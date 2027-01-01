@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { evidenceReportFromAssetReads } from "../app/features/evidence/evidenceAdapters";
 import { EvidenceLens } from "../app/features/evidence/components/EvidenceLens";
 import { readAgentAssetText } from "../app/features/resource-filesystem/agentAssetService";
-const fixture = (name: string) => readFileSync(`../../../../fixtures/unified-content/${name}`, "utf8");
+const fixture = (name: string) => readFileSync(`../../fixtures/unified-content/${name}`, "utf8");
 const asset = { path: "liteasy://objects/memo?scope=local", title: "合成研究笔记", kind: "content.note", revision: "r1", capabilities: [] };
 
 test("shared evidence body renders merged HTML table headers", () => {
