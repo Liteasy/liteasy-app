@@ -30,7 +30,7 @@ adb install -r app/build/outputs/apk/androidTest/universal/debug/app-universal-d
 adb shell am instrument -w com.liteasy.mobile.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-For an x86_64 emulator first build with `npm run tauri -- android build --apk --debug --target x86_64 -- --locked`. The Gradle exclusions reuse that already-built native library; they do not skip tests. Check the instrumentation output for `OK`, not just the adb exit code. CI runs frontend/browser/shared-Rust/JVM checks and compiles instrumentation tests; device tests and real Android UI acceptance are separate. [Implementation and validation evidence](../../../../docs/agent-dev/2026-09-30-mobile-implementation.md) records actual results and outstanding deployment/device checks.
+For an x86_64 emulator first build with `npm run tauri -- android build --apk --debug --target x86_64 -- --locked`. The Gradle exclusions reuse that already-built native library; they do not skip tests. Check the instrumentation output for `OK`, not just the adb exit code. CI runs frontend/browser/shared-Rust/JVM checks and compiles instrumentation tests; device tests and real Android UI acceptance are separate. See the [Android acceptance guide](docs/acceptance.md) for physical-device scenarios and outstanding deployment/device checks.
 
 ## Implementation checkpoints
 

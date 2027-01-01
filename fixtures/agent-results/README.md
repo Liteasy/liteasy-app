@@ -10,12 +10,13 @@
 
 ## 使用与验证
 
-本目录不启动服务。查看 JSON 可直接使用编辑器；修改生成链路后，通过 Desktop 连接 dev-cloud 重新生成结果，并运行：
+本目录不启动服务。查看 JSON 可直接使用编辑器；修改客户端相关代码后，在仓库根目录运行：
 
 ```bash
-cd development/dev-cloud && npm test
-cd ../../products/liteasy/apps/desktop && npm test
+cd apps/desktop && npm test
 ```
+
+如需重新生成结果，需连接另行维护的私有云端/开发后端服务。
 
 不要手工执行或导入不明来源的结果文件；提交前检查 diff 中没有受版权或隐私限制的正文。
 
