@@ -180,7 +180,7 @@ test("the ready gate receives every requested layer even after failures or cance
 });
 
 test("shared setup installs the lockfile and workflows keep untrusted event text out of shell code", () => {
-  assert.match(setup, /node-version-file: products\/liteasy\/apps\/desktop\/\.nvmrc/);
+  assert.match(setup, /node-version-file: apps\/desktop\/\.nvmrc/);
   assert.match(setup, /run: npm ci --no-audit --no-fund/);
   for (const workflow of [desktop, frontend, windows, manual]) {
     assert.equal(value(block(workflow, "permissions", 0), "contents", 2), "read");
