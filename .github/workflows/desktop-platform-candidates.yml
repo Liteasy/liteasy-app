@@ -123,7 +123,7 @@ jobs:
       - name: Verify locks and regenerated schemas stayed unchanged
         id: clean
         working-directory: apps/desktop
-        run: node ../scripts/check-clean.mjs package-lock.json src-tauri/Cargo.lock ../../packages/shared 2>&1 | tee "$CANDIDATE_LOGS/clean.log"
+        run: node ../../.github/scripts/check-clean.mjs package-lock.json src-tauri/Cargo.lock ../../packages/shared 2>&1 | tee "$CANDIDATE_LOGS/clean.log"
       - name: Record actual outcomes and checksums
         if: ${{ always() }}
         env:

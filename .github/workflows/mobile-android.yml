@@ -60,7 +60,7 @@ jobs:
           ./gradlew :app:testUniversalDebugUnitTest :app:assembleUniversalDebugAndroidTest
           -x rustBuildArm64Debug -x rustBuildArmDebug -x rustBuildX86Debug -x rustBuildX86_64Debug
       - name: Verify dependency locks
-        run: node ../scripts/check-clean.mjs package-lock.json src-tauri/Cargo.lock
+        run: node ../../.github/scripts/check-clean.mjs package-lock.json src-tauri/Cargo.lock
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: Liteasy-android-debug-arm64
