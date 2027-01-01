@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 async function openPdf(page: Page) {
-  const pdf = await readFile(resolve("../../../../../fixtures/pdf-selection/glyph-boundaries.pdf"));
+  const pdf = await readFile(resolve("../../fixtures/pdf-selection/glyph-boundaries.pdf"));
   await page.route("**/manual-preview/das24a.pdf", (route) => route.fulfill({ body: pdf, contentType: "application/pdf" }));
   await page.goto("/?pdf-highlight-fixture");
   await expect(page.locator(".pdf-text-layer").first()).toContainText("WiWi tail", { timeout: 30_000 });

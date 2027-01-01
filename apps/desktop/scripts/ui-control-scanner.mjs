@@ -15,20 +15,16 @@ export function loadTypeScript(root, override) {
 export function productOf(file) {
   if(file.startsWith('apps/desktop/')) return 'desktop';
   if(file.startsWith('apps/mobile/')) return 'mobile';
-  if(file.startsWith('products/liteasy/apps/admin/')) return 'admin';
   if(file.startsWith('extensions/browser/')) return 'connector';
-  if(file.startsWith('products/intuecho/')) return 'intuecho';
-  if(file.startsWith('products/marketing/')) return 'marketing';
-  if(file.startsWith('development/')) return 'development';
   return 'other';
 }
 export function classification(file) {
   if(/(^|\/)(node_modules|dist|build|target|coverage|\.git|vendor|archive|docs|test-results|playwright-report|__snapshots__)(\/|$)/.test(file)) return 'excluded-non-runtime';
   if(/(^|\/)(tests?|fixtures?|test-data|__tests__)(\/|$)|\.(test|spec|node-test|stories|story)\./.test(file)) return 'excluded-test-fixture';
   if(!/\.(tsx?|jsx?|mjs|cjs|html|css|vue|svelte|astro)$/.test(file)) return 'excluded-extension';
-  if(!/^(products|development|platform)\//.test(file)) return 'excluded-scope';
+  if(!/^(apps|extensions)\//.test(file)) return 'excluded-scope';
   if(/MarkdownContent\.tsx$|document-export\/.+(Template|template|Renderer|renderer)\./.test(file)) return 'content-renderer-review-not-blanket-replace';
-  return productOf(file)==='development' ? 'development-review-separately' : 'runtime-ui-candidate';
+  return productOf(file)==='other' ? 'excluded-scope' : 'runtime-ui-candidate';
 }
 function fingerprint(file,rule,symbol,anchor) {return crypto.createHash('sha256').update(JSON.stringify([file,rule,symbol,anchor])).digest('hex').slice(0,24);}
 export function scanText(ts,file,text) {
@@ -92,6 +88,6 @@ export function inventoryPaths(root,allowWalk=false,trackedOnly=false) {
     if(e.isDirectory()){if(!/(^|\/)(node_modules|\.git|dist|target|build|coverage|archive|docs|test-results|playwright-report)$/.test(rel))walk(full);}
     else if(e.isFile())all.push(rel);
   }}
-  for(const p of ['products','development','platform'])if(fs.existsSync(path.join(root,p)))walk(path.join(root,p));
+  for(const p of ['apps','extensions'])if(fs.existsSync(path.join(root,p)))walk(path.join(root,p));
   return {mode:'explicit-export-tree-walk',paths:all.sort()};
 }

@@ -35,7 +35,7 @@ const commandDefinitions = {
   compile: "npm run tauri -- build --target $CANDIDATE_TARGET --no-bundle -- --locked",
   package: "npm run tauri -- bundle --target $CANDIDATE_TARGET --bundles $CANDIDATE_BUNDLES",
   inspect: "node .github/scripts/platform-candidate.mjs inspect",
-  clean: "node /check-clean.mjs package-lock.json src-tauri/Cargo.lock ../../packages/shared",
+  clean: "node ../../.github/scripts/check-clean.mjs package-lock.json src-tauri/Cargo.lock ../../packages/shared",
 };
 
 function status(outcome) {
