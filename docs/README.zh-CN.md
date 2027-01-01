@@ -1,5 +1,13 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Liteasy/.github/main/profile/assets/banner.svg" alt="Liteasy — 先读懂你最想知道的，再像研究者一样深入探索。" width="100%" />
+
+[![Desktop CI](https://github.com/Liteasy/liteasy-app/actions/workflows/desktop-ci.yml/badge.svg?branch=main)](https://github.com/Liteasy/liteasy-app/actions/workflows/desktop-ci.yml)
+[![Mobile Android](https://github.com/Liteasy/liteasy-app/actions/workflows/mobile-android.yml/badge.svg?branch=main)](https://github.com/Liteasy/liteasy-app/actions/workflows/mobile-android.yml)
+[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
+[![社区](https://img.shields.io/badge/Community-Forum-1E5B8F?logo=discourse&logoColor=white)](https://community.staging.liteasyclaw.com/)
+[![Good first issues](https://img.shields.io/badge/Good%20first%20issues-welcome-2E8B57)](https://github.com/Liteasy/liteasy-app/labels/good%20first%20issue)
+
 # Liteasy
 
 **先读懂你最想知道的，再像研究者一样深入探索。**
@@ -7,13 +15,15 @@
 Liteasy 是一个 AI 原生文献工作台，把文献推荐、阅读理解、批注、笔记与研究成果放进同一个
 空间，让每一步理解都能追溯到来源。
 
-[官网](https://liteasyclaw.com) · [社区](https://community.staging.liteasyclaw.com/) · [问题反馈](https://github.com/Liteasy/liteasy-app/issues)
+[官网](https://liteasyclaw.com) · [社区](https://community.staging.liteasyclaw.com/) · [问题反馈](https://github.com/Liteasy/liteasy-app/issues) · [讨论区](https://github.com/Liteasy/liteasy-app/discussions)
 
-[English](../README.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [简体中文](README.zh-CN.md) · [**新人？从这里开始 →**](HANDOFF.md)
 
 </div>
 
 ---
+
+> **第一次来？** 先读 [`HANDOFF.md`](HANDOFF.md)：它说明这个仓库在干嘛、怎么本地跑起来、怎么连 staging、怎么发版、遇到问题找谁。然后去挑一个 [`good first issue`](https://github.com/Liteasy/liteasy-app/labels/good%20first%20issue)，或继续读 [`DEVELOPMENT.md`](DEVELOPMENT.md)。
 
 ## 关于本仓库
 

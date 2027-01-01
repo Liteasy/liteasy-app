@@ -3,6 +3,10 @@
 Thanks for taking the time to improve Liteasy. This guide explains how we work and what
 we expect from a contribution so that reviews stay fast and friendly.
 
+> **New to the project?** Start with [`docs/HANDOFF.md`](docs/HANDOFF.md) for the
+> task-oriented onboarding path (repo map, local setup, staging endpoints, release and
+> who to ask), then come back here for contribution rules.
+
 ## Code of conduct
 
 Everyone participating in this repository is expected to follow our

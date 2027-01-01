@@ -1,5 +1,13 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Liteasy/.github/main/profile/assets/banner.svg" alt="Liteasy — Read what you came for. Then go deeper like a researcher." width="100%" />
+
+[![Desktop CI](https://github.com/Liteasy/liteasy-app/actions/workflows/desktop-ci.yml/badge.svg?branch=main)](https://github.com/Liteasy/liteasy-app/actions/workflows/desktop-ci.yml)
+[![Mobile Android](https://github.com/Liteasy/liteasy-app/actions/workflows/mobile-android.yml/badge.svg?branch=main)](https://github.com/Liteasy/liteasy-app/actions/workflows/mobile-android.yml)
+[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
+[![Community](https://img.shields.io/badge/Community-Forum-1E5B8F?logo=discourse&logoColor=white)](https://community.staging.liteasyclaw.com/)
+[![Good first issues](https://img.shields.io/badge/Good%20first%20issues-welcome-2E8B57)](https://github.com/Liteasy/liteasy-app/labels/good%20first%20issue)
+
 # Liteasy
 
 **Read what you came for. Then go deeper like a researcher.**
@@ -10,11 +18,13 @@ stays traceable to its source.
 
 [Website](https://liteasyclaw.com) · [Community](https://community.staging.liteasyclaw.com/) · [Issues](https://github.com/Liteasy/liteasy-app/issues) · [Discussions](https://github.com/Liteasy/liteasy-app/discussions)
 
-[English](README.md) · [简体中文](docs/README.zh-CN.md)
+[English](README.md) · [简体中文](docs/README.zh-CN.md) · [**New contributor? Start here →**](docs/HANDOFF.md)
 
 </div>
 
 ---
+
+> **New here?** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first — it covers what this repo is, how to run it, how to connect to staging, how releases work and who to ask. Then pick a [`good first issue`](https://github.com/Liteasy/liteasy-app/labels/good%20first%20issue) or read [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 ## About this repository
 
