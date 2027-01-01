@@ -1,6 +1,6 @@
 # Device control protocol
 
-The verified business-account subject owns its devices, pairings and durable task history. Production uses the PostgreSQL adapter in `services/api`; the local development service has a separate SQLite adapter. The shared package contains no deployment or database dependency.
+The verified business-account subject owns its devices, pairings and durable task history. Server-side adapters (including the production PostgreSQL adapter and local development service) live in the separate private cloud backend repository and are not part of this client workspace. The shared package contains no deployment or database dependency.
 
 Mobile and desktop routes require their respective token audience/client plus a random device credential. The client persists that credential before registration; registration retries require the same credential. Public snapshots never include its hash, pairing challenge or execution lease token. Pairing requires a desktop-issued eight-digit code, expires after five minutes and is single-use. Six guesses per account per ten minutes are allowed. Unpairing cancels unstarted work and requests cancellation of running work.
 

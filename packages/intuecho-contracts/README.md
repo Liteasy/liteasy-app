@@ -4,15 +4,14 @@
 
 ## 运行与验证
 
-契约变更必须保持调用方同步，并至少运行：
+契约变更必须保持调用方同步，并至少运行本包的类型检查测试：
 
 ```bash
-cd products/intuecho
+cd packages/intuecho-contracts
 npm test
-npm run build
 ```
 
-本包没有独立服务或开发服务器；上述命令从论坛根工作区验证契约的所有消费者。
+本包没有独立服务或开发服务器；当前仓库仅包含该契约包，不含论坛 Web/API 服务。
 
 ## 开发测试账号
 
