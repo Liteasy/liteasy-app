@@ -4,7 +4,7 @@
   "private": true,
   "description": "Open-source client workspace for Liteasy — AI-native literature reading, notes and research.",
   "license": "MPL-2.0",
-  "homepage": "https://liteasyclaw.com",
+  "homepage": "https://staging.liteasyclaw.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Liteasy/liteasy-app.git"

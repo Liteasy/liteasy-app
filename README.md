@@ -16,7 +16,7 @@ Liteasy is an AI-native literature workspace that brings paper discovery, close 
 annotations, notes and research outputs into one place — so every step of understanding
 stays traceable to its source.
 
-[Website](https://liteasyclaw.com) · [Community](https://community.staging.liteasyclaw.com/) · [Issues](https://github.com/Liteasy/liteasy-app/issues) · [Discussions](https://github.com/Liteasy/liteasy-app/discussions)
+[Website](https://staging.liteasyclaw.com/) · [Community](https://community.staging.liteasyclaw.com/) · [Issues](https://github.com/Liteasy/liteasy-app/issues) · [Discussions](https://github.com/Liteasy/liteasy-app/discussions)
 
 [English](README.md) · [简体中文](docs/README.zh-CN.md) · [**New contributor? Start here →**](docs/HANDOFF.md)
 
