@@ -15,7 +15,7 @@
 Liteasy 是一个 AI 原生文献工作台，把文献推荐、阅读理解、批注、笔记与研究成果放进同一个
 空间，让每一步理解都能追溯到来源。
 
-[官网](https://liteasyclaw.com) · [社区](https://community.staging.liteasyclaw.com/) · [问题反馈](https://github.com/Liteasy/liteasy-app/issues) · [讨论区](https://github.com/Liteasy/liteasy-app/discussions)
+[官网](https://staging.liteasyclaw.com/) · [社区](https://community.staging.liteasyclaw.com/) · [问题反馈](https://github.com/Liteasy/liteasy-app/issues) · [讨论区](https://github.com/Liteasy/liteasy-app/discussions)
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [**新人？从这里开始 →**](HANDOFF.md)
 

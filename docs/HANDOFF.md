@@ -126,20 +126,24 @@ npm ci && npm test
 | `VITE_FORUM_API_URL` | 社区论坛 API base URL |
 | `VITE_FORUM_WEB_URL` | 社区论坛 Web URL |
 
-目前可用的 staging 地址（2027-01-02 核对）：
+当前正式对外入口（2027-01-02 核对，5 个入口均返回 200）：
 
 | 服务 | 地址 |
 | --- | --- |
-| 官网（staging） | `https://staging.liteasyclaw.com/` |
-| 社区论坛 | `https://community.staging.liteasyclaw.com/` |
+| 官网 / 申请表 / 安装包 / 视频 | `https://staging.liteasyclaw.com/` |
+| 社区论坛（Intuecho） | `https://community.staging.liteasyclaw.com/` |
 | 业务 API | `https://api.staging.liteasyclaw.com` |
+| 身份认证 / OIDC issuer | `https://auth.staging.liteasyclaw.com/realms/liteasy` |
+| 管理后台 | `https://admin.staging.liteasyclaw.com/` |
 
 说明：
 
 - `VITE_*` 会被打进客户端 bundle，**绝对不能放任何密钥**；密钥/Token 由用户登录后持有，模型 provider key 存在系统凭据库中。
-- OIDC issuer 的具体值和测试账号需要向维护者确认；不要猜地址。
-- 想连 staging 但没有账号，或者需要私有仓库 `Liteasy/platform` 的权限，找第 7 节的维护者。
-- `liteasyclaw.com` / `community.liteasyclaw.com` 生产入口目前可能无法访问；开发阶段统一使用上面的 staging 地址。
+- `VITE_LITEASY_IDENTITY_URL` 使用上面的 OIDC issuer 地址（`https://auth.staging.liteasyclaw.com/realms/liteasy`）。
+- 域名中的 `staging` 前缀是当前正式入口的一部分，客户端和登录配置已经写入；不要自行改成不带前缀的域名。
+- 测试账号/管理员账号向维护者申请；不要猜地址或共用个人账号。
+- 想连线上环境但没有账号，或者需要私有仓库 `Liteasy/platform` 的权限，找第 7 节的维护者。
+- 旧域名 `liteasyclaw.com` / `community.liteasyclaw.com` 目前不是有效入口。
 
 ## 5. 怎么部署、怎么发布
 
@@ -213,7 +217,7 @@ npm ci && npm test
 - **Rust 默认特性测试找不到前端**：先在 `apps/desktop` 跑 `npm run build`，再跑 `cargo test`。
 - **完整 Desktop CI 约 15–20 分钟**：主要是 L1 Playwright 浏览器契约；日常改 UI 可先本地跑对应 spec，节省等待时间。
 - **部分旧文档/脚本仍带旧 monorepo 路径**：仓库拆分自 `Hash012/Liteasy`，少量 fixture README 和可选评估脚本还可能引用旧路径；遇到时优先以本仓库路径为准并顺手修掉（见 `good first issue`）。
-- **生产官网/社区域名可能打不开**：先用 staging 地址；切换生产时等维护者确认。
+- **官网/社区地址都带 `staging.` 前缀**：这是当前正式对外入口，不是临时测试地址；不带前缀的旧域名目前不可用。
 - **旧仓库仍可能存在旧分支/PR**：以 `Liteasy/liteasy-app` 为准，不要在 `Hash012/Liteasy` 上继续开发。
 
 ## 9. 新人第一周清单
